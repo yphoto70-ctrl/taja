@@ -44,6 +44,17 @@ label{margin:6px 0 4px;font-size:clamp(12px,1.1cqw,15px)}#typing{padding:8px 12p
 footer{flex:0 0 auto;font-size:clamp(10px,.95cqw,13px);margin:0}
 @media(max-width:850px){header{flex-wrap:wrap}.header-controls{justify-content:flex-start}button{min-height:30px;padding:4px 8px}nav button{padding:4px 8px}.app{padding:8px;gap:4px}.panel{padding:8px}.stats{gap:10px}.keyboard-legend{gap:5px}}
 
+
+/* 자리연습 세부 메뉴: 한 줄로 간결하게 표시 */
+#positionControls .position-tabs{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:3px 0;overflow-x:auto;padding-bottom:2px}
+#positionControls .position-tabs button{flex:0 0 auto;white-space:nowrap;min-height:30px;padding:3px 12px;line-height:1.4}
+.position-help{margin:1px 0 5px;color:#606a79;font-size:clamp(11px,1cqw,13px)}
+.position-help summary{width:fit-content;cursor:pointer}
+.position-help #positionHelp{margin:4px 0 6px;font-size:clamp(12px,1.1cqw,15px)}
+/* 직접 입력하는 글자를 크게, 가운데에 표시 */
+#typing{text-align:center;font-size:clamp(24px,2.5cqw,36px);font-weight:600;line-height:1.4;padding:7px 12px}
+#typing::placeholder{font-size:clamp(16px,1.5cqw,21px);font-weight:400}
+
 </style>
 </head>
 <body>
@@ -59,7 +70,7 @@ footer{flex:0 0 auto;font-size:clamp(10px,.95cqw,13px);margin:0}
   <button type="button" data-position="double" aria-pressed="false">쌍자음</button>
   <button type="button" data-position="compound" aria-pressed="false">복모음</button>
  </div>
- <p id="positionHelp"></p>
+ <details class="position-help"><summary>손가락 위치·입력 도움말</summary><p id="positionHelp"></p></details>
 </div>
 <h3 id="passageTitle" hidden></h3><p id="passageNote" hidden>타자연습을 위해 작성한 창작 글입니다.</p><div id="passage" hidden></div><div id="target" class="word"></div>
 <label for="typing">입력하는 곳</label><input id="typing" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="guide message" placeholder="위의 내용을 그대로 입력하세요.">
